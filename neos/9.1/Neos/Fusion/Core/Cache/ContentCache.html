@@ -164,7 +164,8 @@ TaggableBackendInterface.</p></p>        </div>
                                                                                                                         CACHE_PLACEHOLDER_REGEX
                                     </td>
                 <td class="last">
-                    <p><em></em></p>
+                    <p><em><p>Placeholders are followed by their HMAC (see CacheSegmentParser). They also match without one, so that unsigned
+placeholders (e.g. entries of a version without signatures) lead to a cache miss.</p></em></p>
                     <p></p>
                 </td>
             </tr>
@@ -244,6 +245,15 @@ the application.</p></em></p>
                                                                                 
                                     </td>
                 <td>$securityContext</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td class="type" id="property_hashService">
+                                        protected                                        <abbr title="Neos\Flow\Security\Cryptography\HashService">HashService</abbr>
+                                                                                
+                                    </td>
+                <td>$hashService</td>
                 <td class="last"></td>
                 <td></td>
             </tr>
@@ -348,7 +358,7 @@ as well and segments which were not cacheable are rendered.</p></p>             
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
-                    int
+                    int|bool
                 </div>
                 <div class="col-md-8">
                     <a href="#method_replaceUncachedPlaceholders">replaceUncachedPlaceholders</a>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $uncachedCommandCallback, string $content)
@@ -414,7 +424,7 @@ as well and segments which were not cacheable are rendered.</p></p>             
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L90">at line 90</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L101">at line 101</a></div>
         <code>                    
     <strong>__construct</strong>()
         </code>
@@ -438,7 +448,7 @@ as well and segments which were not cacheable are rendered.</p></p>             
             </div>
                     <div class="method-item">
                     <h3 id="method_createCacheSegment">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L114">at line 114</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L125">at line 125</a></div>
         <code>                    string
     <strong>createCacheSegment</strong>(string $content, string $fusionPath, array $cacheIdentifierValues, array $tags = [], int $lifetime = null)
         </code>
@@ -506,7 +516,7 @@ as a string.</p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createUncachedSegment">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L135">at line 135</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L146">at line 146</a></div>
         <code>                    string
     <strong>createUncachedSegment</strong>(string $content, string $fusionPath, array $serializedContext)
         </code>
@@ -560,7 +570,7 @@ this method is used for rendering a segment which is not supposed to be cached.<
             </div>
                     <div class="method-item">
                     <h3 id="method_createDynamicCachedSegment">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L155">at line 155</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L166">at line 166</a></div>
         <code>                    string
     <strong>createDynamicCachedSegment</strong>(string $content, string $fusionPath, array $serializedContext, array $cacheIdentifierValues, array $tags, int $lifetime, string $cacheDiscriminator)
         </code>
@@ -634,7 +644,7 @@ this method is used for rendering a segment which will be evaluated at runtime b
             </div>
                     <div class="method-item">
                     <h3 id="method_renderContentCacheEntryIdentifier">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L180">at line 180</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L191">at line 191</a></div>
         <code>            protected        string
     <strong>renderContentCacheEntryIdentifier</strong>(string $fusionPath, array $cacheIdentifierValues)
         </code>
@@ -691,7 +701,7 @@ this method is used for rendering a segment which will be evaluated at runtime b
             </div>
                     <div class="method-item">
                     <h3 id="method_processCacheSegments">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L209">at line 209</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L220">at line 220</a></div>
         <code>                    string
     <strong>processCacheSegments</strong>(string $content, bool $storeCacheEntries = true)
         </code>
@@ -740,7 +750,7 @@ segments which can be cached to the actual cache and returns the cleaned up orig
             </div>
                     <div class="method-item">
                     <h3 id="method_getCachedSegment">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L242">at line 242</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L253">at line 253</a></div>
         <code>                    string|false
     <strong>getCachedSegment</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $uncachedCommandCallback, string $fusionPath, array $cacheIdentifierValues, bool $addCacheSegmentMarkersToPlaceholders = false, string|false $cacheDiscriminator = null)
         </code>
@@ -813,7 +823,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceCachePlaceholders">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L285">at line 285</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L301">at line 301</a></div>
         <code>            protected        int|bool
     <strong>replaceCachePlaceholders</strong>(string $content, bool $addCacheSegmentMarkersToPlaceholders)
         </code>
@@ -861,8 +871,8 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceUncachedPlaceholders">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L316">at line 316</a></div>
-        <code>            protected        int
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L343">at line 343</a></div>
+        <code>            protected        int|bool
     <strong>replaceUncachedPlaceholders</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $uncachedCommandCallback, string $content)
         </code>
     </h3>
@@ -895,8 +905,8 @@ as well and segments which were not cacheable are rendered.</p></p>
 
                     <table class="table table-condensed">
         <tr>
-            <td>int</td>
-            <td><p>Number of replaced placeholders</p></td>
+            <td>int|bool</td>
+            <td><p>Number of replaced placeholders or false if a placeholder is not signed</p></td>
         </tr>
     </table>
 
@@ -909,7 +919,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flushByTag">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L334">at line 334</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L376">at line 376</a></div>
         <code>                    int
     <strong>flushByTag</strong>(string $tag)
         </code>
@@ -952,7 +962,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flushByTags">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L345">at line 345</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L387">at line 387</a></div>
         <code>                    int
     <strong>flushByTags</strong>(array $tags)
         </code>
@@ -995,7 +1005,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flush">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L355">at line 355</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L397">at line 397</a></div>
         <code>                    void
     <strong>flush</strong>()
         </code>
@@ -1028,7 +1038,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_sanitizeTag">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L366">at line 366</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L408">at line 408</a></div>
         <code>            protected        string
     <strong>sanitizeTag</strong>(string $tag)
         </code>
@@ -1071,7 +1081,7 @@ as well and segments which were not cacheable are rendered.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_sanitizeTags">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L377">at line 377</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/9.1/Neos.Fusion/Classes/Core/Cache/ContentCache.php#L419">at line 419</a></div>
         <code>            protected        array
     <strong>sanitizeTags</strong>(array $tags)
         </code>
