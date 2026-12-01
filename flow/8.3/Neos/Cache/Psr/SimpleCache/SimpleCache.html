@@ -358,7 +358,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
                     <tr>
                 <td>null|int|<a target="_blank" rel="noopener" href="https://www.php.net/DateInterval">DateInterval</a></td>
                 <td>$ttl</td>
-                <td><p>Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. &quot;0&quot; means unlimited lifetime.</p></td>
+                <td><p>Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. &quot;0&quot; or negative integers are treted as delete</p></td>
             </tr>
             </table>
 
@@ -394,7 +394,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_get">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L95">at line 95</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L99">at line 99</a></div>
         <code>                    mixed
     <strong>get</strong>(string $key, mixed $default = null)
         </code>
@@ -455,7 +455,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_delete">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L116">at line 116</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L120">at line 120</a></div>
         <code>                    bool
     <strong>delete</strong>(string $key)
         </code>
@@ -512,7 +512,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_clear">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L129">at line 129</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L133">at line 133</a></div>
         <code>                    bool
     <strong>clear</strong>()
         </code>
@@ -546,7 +546,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_getMultiple">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L142">at line 142</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L146">at line 146</a></div>
         <code>                    <abbr title="Neos\Cache\Psr\SimpleCache\iterable">iterable</abbr>
     <strong>getMultiple</strong>(<abbr title="Neos\Cache\Psr\SimpleCache\iterable">iterable</abbr> $keys, mixed $default = null)
         </code>
@@ -608,7 +608,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_setMultiple">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L158">at line 158</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L162">at line 162</a></div>
         <code>                    bool
     <strong>setMultiple</strong>(<abbr title="Neos\Cache\Psr\SimpleCache\iterable">iterable</abbr> $values, null|int|<a target="_blank" rel="noopener" href="https://www.php.net/DateInterval">DateInterval</a> $ttl = null)
         </code>
@@ -670,7 +670,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteMultiple">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L179">at line 179</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L183">at line 183</a></div>
         <code>                    bool
     <strong>deleteMultiple</strong>(<abbr title="Neos\Cache\Psr\SimpleCache\iterable">iterable</abbr> $keys)
         </code>
@@ -727,7 +727,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_has">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L193">at line 193</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L197">at line 197</a></div>
         <code>                    bool
     <strong>has</strong>(string $key)
         </code>
@@ -780,7 +780,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_isValidEntryIdentifier">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L203">at line 203</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L207">at line 207</a></div>
         <code>            protected        bool
     <strong>isValidEntryIdentifier</strong>(string $key)
         </code>
@@ -824,7 +824,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_ensureValidEntryIdentifier">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L213">at line 213</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L217">at line 217</a></div>
         <code>            protected        void
     <strong>ensureValidEntryIdentifier</strong>(string $key)
         </code>
@@ -877,7 +877,7 @@ Note: This does not follow the \Neos\Cache\Frontend\FrontendInterface this packa
             </div>
                     <div class="method-item">
                     <h3 id="method_calculateLifetimeFromDateInterval">
-        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L224">at line 224</a></div>
+        <div class="location"><a href="https://github.com/neos/flow-development-collection/blob/8.3/Neos.Cache/Classes/Psr/SimpleCache/SimpleCache.php#L228">at line 228</a></div>
         <code>            protected        int
     <strong>calculateLifetimeFromDateInterval</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/DateInterval">DateInterval</a> $ttl)
         </code>
