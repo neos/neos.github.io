@@ -169,6 +169,15 @@
                 <td class="last"></td>
                 <td></td>
             </tr>
+                    <tr>
+                <td class="type" id="property_hashService">
+                                        protected                                        <abbr title="Neos\Flow\Security\Cryptography\HashService">HashService</abbr>
+                                                                                
+                                    </td>
+                <td>$hashService</td>
+                <td class="last"></td>
+                <td></td>
+            </tr>
             </table>
 
     
@@ -180,7 +189,7 @@
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(string $content, string $randomCacheMarker = &#039;&#039;)
+                    <a href="#method___construct">__construct</a>(string $content, string $randomCacheMarker, <abbr title="Neos\Flow\Security\Cryptography\HashService">HashService</abbr> $hashService)
         
                                             <p><p>Parses the given content and extracts segments by searching for start end end markers. Those segments can later
 be retrieved via getCacheSegments() and stored in a cache.</p></p>                </div>
@@ -300,9 +309,9 @@ be used for their entries when the segments are stored in a persistent cache.</p
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L66">at line 66</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L73">at line 73</a></div>
         <code>                    
-    <strong>__construct</strong>(string $content, string $randomCacheMarker = &#039;&#039;)
+    <strong>__construct</strong>(string $content, string $randomCacheMarker, <abbr title="Neos\Flow\Security\Cryptography\HashService">HashService</abbr> $hashService)
         </code>
     </h3>
     <div class="details">    
@@ -328,6 +337,11 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
                 <td>$randomCacheMarker</td>
                 <td></td>
             </tr>
+                    <tr>
+                <td><abbr title="Neos\Flow\Security\Cryptography\HashService">HashService</abbr></td>
+                <td>$hashService</td>
+                <td><p>To sign the placeholders, see ContentCache::getCachedSegment()</p></td>
+            </tr>
             </table>
 
             
@@ -349,7 +363,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_parseSegment">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L114">at line 114</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L122">at line 122</a></div>
         <code>            protected        array
     <strong>parseSegment</strong>(int $currentPosition)
         </code>
@@ -368,7 +382,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
 <li>metadata -&gt; cache entry metadata like tags</li>
 <li>content -&gt; the content of this segment including embed code for sub segments</li>
 <li>cleanContent -&gt; the raw content without any cache references for this segment and all sub segments</li>
-<li>embed -&gt; the placeholder content for this segment to be used in &quot;content&quot; of parent segments</li>
+<li>embed -&gt; the signed placeholder for this segment to be used in &quot;content&quot; of parent segments</li>
 </ul></p>        
         </div>
         <div class="tags">
@@ -410,7 +424,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_extractContentAndSubSegments">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L182">at line 182</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L190">at line 190</a></div>
         <code>            protected        array
     <strong>extractContentAndSubSegments</strong>(int $currentPosition, array $segmentData)
         </code>
@@ -459,7 +473,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_reduceSegmentDataToCacheRelevantInformation">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L226">at line 226</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L236">at line 236</a></div>
         <code>            protected        array
     <strong>reduceSegmentDataToCacheRelevantInformation</strong>(array $segmentData)
         </code>
@@ -502,7 +516,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_extractContent">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L241">at line 241</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L251">at line 251</a></div>
         <code>            protected        string
     <strong>extractContent</strong>(int $fromPosition, int|null $toPosition = null)
         </code>
@@ -551,7 +565,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_calculateCurrentPosition">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L257">at line 257</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L267">at line 267</a></div>
         <code>            protected        int
     <strong>calculateCurrentPosition</strong>(int $position)
         </code>
@@ -594,7 +608,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_calculateNextTokenPosition">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L269">at line 269</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L279">at line 279</a></div>
         <code>            protected        int|false
     <strong>calculateNextTokenPosition</strong>(int $currentPosition, string $token)
         </code>
@@ -642,7 +656,7 @@ be retrieved via getCacheSegments() and stored in a cache.</p></p>              
             </div>
                     <div class="method-item">
                     <h3 id="method_getOutput">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L280">at line 280</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L290">at line 290</a></div>
         <code>                    string
     <strong>getOutput</strong>()
         </code>
@@ -676,7 +690,7 @@ content is suitable for being used as output for the user.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getCacheSegments">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L291">at line 291</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L301">at line 301</a></div>
         <code>                    array
     <strong>getCacheSegments</strong>()
         </code>
@@ -710,7 +724,7 @@ be used for their entries when the segments are stored in a persistent cache.</p
             </div>
                     <div class="method-item">
                     <h3 id="method_getUncachedPartCount">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L299">at line 299</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L309">at line 309</a></div>
         <code>                    int
     <strong>getUncachedPartCount</strong>()
         </code>
@@ -744,7 +758,7 @@ be used for their entries when the segments are stored in a persistent cache.</p
             </div>
                     <div class="method-item">
                     <h3 id="method_getOuterSegmentContent">
-        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L307">at line 307</a></div>
+        <div class="location"><a href="https://github.com/neos/neos-development-collection/blob/8.4/Neos.Fusion/Classes/Core/Cache/CacheSegmentParser.php#L317">at line 317</a></div>
         <code>                    string
     <strong>getOuterSegmentContent</strong>()
         </code>
