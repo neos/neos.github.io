@@ -598,8 +598,9 @@
                 <div class="col-md-8">
                     <a href="#method_requireNodeAggregateToNotBeDescendant">requireNodeAggregateToNotBeDescendant</a>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $nodeAggregate, <a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $referenceNodeAggregate)
         
-                                            <p class="no-description">No description</p>
-                                    </div>
+                                            <p><p>Node aggregates must not form a cycle, even if it only exists when combining the hierarchies of different
+dimension space points. Thus, the ancestors are resolved via all parents of each node aggregate, as
+{ContentGraphInterface::findAncestorNodeAggregateIds()} does not necessarily combine them.</p></p>                </div>
                 <div class="col-md-2"><small>from&nbsp;<a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToNotBeDescendant">
 <abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a></small></div>
             </div>
@@ -2853,7 +2854,7 @@
                     <div class="method-item">
                     <h3 id="method_requireNodeAggregateToNotBeDescendant">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToNotBeDescendant">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L345">at line 345</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L352">at line 352</a></div>
         <code>            protected        void
     <strong>requireNodeAggregateToNotBeDescendant</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $nodeAggregate, <a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $referenceNodeAggregate)
         </code>
@@ -2864,8 +2865,10 @@
             
 
         <div class="method-description">
-                            <p class="no-description">No description</p>
-                    
+                            <p><p>Node aggregates must not form a cycle, even if it only exists when combining the hierarchies of different
+dimension space points. Thus, the ancestors are resolved via all parents of each node aggregate, as
+{ContentGraphInterface::findAncestorNodeAggregateIds()} does not necessarily combine them.</p></p>                <p><p>This is a limitation of the current implementation and may be lifted in the future.
+Technically only each dimension space point must be consistent in itself.</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -2917,7 +2920,7 @@
                     <div class="method-item">
                     <h3 id="method_requireNodeAggregateToBeSibling">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToBeSibling">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L373">at line 373</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L381">at line 381</a></div>
         <code>            protected        void
     <strong>requireNodeAggregateToBeSibling</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $referenceNodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $siblingNodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/DimensionSpace/DimensionSpacePoint.html"><abbr title="Neos\ContentRepository\Core\DimensionSpace\DimensionSpacePoint">DimensionSpacePoint</abbr></a> $dimensionSpacePoint)
         </code>
@@ -2986,7 +2989,7 @@
                     <div class="method-item">
                     <h3 id="method_requireNodeAggregateToBeChild">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToBeChild">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L405">at line 405</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L413">at line 413</a></div>
         <code>            protected        void
     <strong>requireNodeAggregateToBeChild</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $childNodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $parentNodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/DimensionSpace/DimensionSpacePoint.html"><abbr title="Neos\ContentRepository\Core\DimensionSpace\DimensionSpacePoint">DimensionSpacePoint</abbr></a> $dimensionSpacePoint)
         </code>
@@ -3055,7 +3058,7 @@
                     <div class="method-item">
                     <h3 id="method_requireNodeNameToBeUncovered">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeNameToBeUncovered">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L432">at line 432</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L440">at line 440</a></div>
         <code>            protected        void
     <strong>requireNodeNameToBeUncovered</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeName.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeName">NodeName</abbr></a>|null $nodeName, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $parentNodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a>|null $exclusivelyAllowedNodeAggregateId = null)
         </code>
@@ -3126,7 +3129,7 @@ the name does not need to be reserved for future variants because the moved node
                     <div class="method-item">
                     <h3 id="method_requireNodeAggregateToOccupyDimensionSpacePoint">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToOccupyDimensionSpacePoint">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L460">at line 460</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L468">at line 468</a></div>
         <code>            protected        void
     <strong>requireNodeAggregateToOccupyDimensionSpacePoint</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $nodeAggregate, <a href="../../../../../Neos/ContentRepository/Core/DimensionSpace/OriginDimensionSpacePoint.html"><abbr title="Neos\ContentRepository\Core\DimensionSpace\OriginDimensionSpacePoint">OriginDimensionSpacePoint</abbr></a> $originDimensionSpacePoint)
         </code>
@@ -3185,7 +3188,7 @@ the name does not need to be reserved for future variants because the moved node
                     <div class="method-item">
                     <h3 id="method_requireNodeAggregateToNotOccupyDimensionSpacePoint">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireNodeAggregateToNotOccupyDimensionSpacePoint">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L476">at line 476</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L484">at line 484</a></div>
         <code>            protected        void
     <strong>requireNodeAggregateToNotOccupyDimensionSpacePoint</strong>(<a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/NodeAggregate.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\NodeAggregate">NodeAggregate</abbr></a> $nodeAggregate, <a href="../../../../../Neos/ContentRepository/Core/DimensionSpace/OriginDimensionSpacePoint.html"><abbr title="Neos\ContentRepository\Core\DimensionSpace\OriginDimensionSpacePoint">OriginDimensionSpacePoint</abbr></a> $originDimensionSpacePoint)
         </code>
@@ -3244,7 +3247,7 @@ the name does not need to be reserved for future variants because the moved node
                     <div class="method-item">
                     <h3 id="method_validateReferenceProperties">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_validateReferenceProperties">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L489">at line 489</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L497">at line 497</a></div>
         <code>            protected        void
     <strong>validateReferenceProperties</strong>(<a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/ReferenceName.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\ReferenceName">ReferenceName</abbr></a> $referenceName, <a href="../../../../../Neos/ContentRepository/Core/Feature/NodeModification/Dto/PropertyValuesToWrite.html"><abbr title="Neos\ContentRepository\Core\Feature\NodeModification\Dto\PropertyValuesToWrite">PropertyValuesToWrite</abbr></a> $referenceProperties, <a href="../../../../../Neos/ContentRepository/Core/NodeType/NodeTypeName.html"><abbr title="Neos\ContentRepository\Core\NodeType\NodeTypeName">NodeTypeName</abbr></a> $nodeTypeName)
         </code>
@@ -3299,7 +3302,7 @@ the name does not need to be reserved for future variants because the moved node
                     <div class="method-item">
                     <h3 id="method_getExpectedVersionOfContentStream">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_getExpectedVersionOfContentStream">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L524">at line 524</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L532">at line 532</a></div>
         <code>            protected        <abbr title="Neos\EventStore\Model\EventStream\ExpectedVersion">ExpectedVersion</abbr>
     <strong>getExpectedVersionOfContentStream</strong>(<a href="../../../../../Neos/ContentRepository/Core/SharedModel/Workspace/ContentStreamId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Workspace\ContentStreamId">ContentStreamId</abbr></a> $contentStreamId)
         </code>
@@ -3344,7 +3347,7 @@ the name does not need to be reserved for future variants because the moved node
                     <div class="method-item">
                     <h3 id="method_requireDescendantNodesToNotFallbackToDimensionSpacePointsOtherThan">
         <div class="location">in <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/ConstraintChecks.html#method_requireDescendantNodesToNotFallbackToDimensionSpacePointsOtherThan">
-<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L532">at line 532</a></div>
+<abbr title="Neos\ContentRepository\Core\Feature\Common\ConstraintChecks">ConstraintChecks</abbr></a> <a href="https://github.com/neos/neos-development-collection/blob/9.2/Neos.ContentRepository.Core/Classes/Feature/Common/ConstraintChecks.php#L540">at line 540</a></div>
         <code>            protected        void
     <strong>requireDescendantNodesToNotFallbackToDimensionSpacePointsOtherThan</strong>(<a href="../../../../../Neos/ContentRepository/Core/SharedModel/Node/NodeAggregateId.html"><abbr title="Neos\ContentRepository\Core\SharedModel\Node\NodeAggregateId">NodeAggregateId</abbr></a> $nodeAggregateId, <a href="../../../../../Neos/ContentRepository/Core/Projection/ContentGraph/ContentGraphInterface.html"><abbr title="Neos\ContentRepository\Core\Projection\ContentGraph\ContentGraphInterface">ContentGraphInterface</abbr></a> $contentGraph, <a href="../../../../../Neos/ContentRepository/Core/Feature/Common/DimensionSpacePointsWithAllowedSpecializations.html"><abbr title="Neos\ContentRepository\Core\Feature\Common\DimensionSpacePointsWithAllowedSpecializations">DimensionSpacePointsWithAllowedSpecializations</abbr></a> $fallbackConstraints)
         </code>
